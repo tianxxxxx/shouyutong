@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>手语通 - 无障碍沟通终端</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/handpose"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fingerpose@0.1.0/dist/fingerpose.min.js"></script>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="signer-side">
+            <div class="header-bar">
+                <h3>👋 手语输入</h3>
+                <div class="status-indicator" id="status-text">系统初始化中...</div>
+            </div>
+
+            <div class="camera-box">
+                <video id="video" playsinline></video>
+                <canvas id="canvas"></canvas>
+
+                <div class="pinyin-buffer" id="pinyin-buffer">_</div>
+
+                <svg class="progress-indicator">
+                    <circle cx="20" cy="20" r="16" fill="none" stroke="#333" stroke-width="4"></circle>
+                    <circle id="progress-circle" cx="20" cy="20" r="16" fill="none" stroke="#00d2ff" stroke-width="4"
+                            stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 20 20)"></circle>
+                </svg>
+            </div>
+
+            <div class="candidate-bar" id="candidate-bar">
+                <span class="placeholder-text">等待手势拼音...</span>
+            </div>
+
+            <div class="final-output">
+                <textarea id="output-box" placeholder="文字将显示在这里..."></textarea>
+
+                <div class="quick-phrases">
+                    <button class="quick-btn" onclick="addToText('你好')">👋 你好</button>
+                    <button class="quick-btn" onclick="addToText('谢谢')">🙏 谢谢</button>
+                    <button class="quick-btn" onclick="addToText('多少钱?')">💰 多少钱</button>
+                    <button class="quick-btn" onclick="addToText('我是聋哑人')">🧏‍♂️ 我是聋哑人</button>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-action btn-del" onclick="deleteChar()">⌫ 退格</button>
+                    <button class="btn-action btn-speak" onclick="speakText()">🔊 朗读</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="listener-side">
+            <h3 style="margin:0 0 10px 0; color:#888;">👂 对方回复 (大屏)</h3>
+            <div class="big-screen">
+                <div id="listener-text">请在下方输入回复</div>
+            </div>
+            <div class="input-box">
+                <input type="text" id="reply-input" placeholder="输入内容按回车..." onkeydown="handleReply(event)">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
